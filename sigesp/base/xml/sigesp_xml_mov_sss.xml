@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tablas>
+  <tabla>
+      <nombre>sigesp_histcargosarticulos</nombre>
+      <criterio></criterio>
+      <tipo>INSERT</tipo>
+	  <id>2</id>
+  </tabla>
+  <tabla>
+      <nombre>sigesp_histcargosservicios</nombre>
+      <criterio></criterio>
+      <tipo>INSERT</tipo>
+	  <id>1</id>
+  </tabla>
+  <tabla>
+      <nombre>sss_usuariosdetalle</nombre>
+      <criterio>WHERE codusu DISTINTO -apertura-</criterio>
+      <tipo>INSERT</tipo>
+	  <id>0</id>
+  </tabla>
+ </tablas>

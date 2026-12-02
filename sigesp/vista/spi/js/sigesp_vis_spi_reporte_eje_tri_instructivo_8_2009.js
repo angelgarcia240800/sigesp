@@ -1,0 +1,155 @@
+/**
+ * 
+ */
+var fromReporteEjeTriIngFueFin = null; //varibale para almacenar la instacia de objeto de formulario 
+barraherramienta = true;
+
+Ext.onReady(function() {
+	Ext.BLANK_IMAGE_URL = '../../base/librerias/js/ext/resources/images/default/s.gif';
+	
+	
+	//-------------------------------------------------------------------------------------
+
+	//Datos para el tipo de Impresion
+	var opcimp = [ [ 'PDF', 'P' ], 
+	               [ 'EXCEL', 'E' ]];
+	
+	var stOpcimp = new Ext.data.SimpleStore({
+		fields : [ 'col', 'tipo' ],
+		data : opcimp
+	});
+	
+	//-------------------------------------------------------------------------------------	
+	
+	//Datos de los Trimestres
+	var trimestres = [ [ 'Enero-Marzo', '0103' ],
+			           [ 'Abril-Junio', '0406' ],
+			           [ 'Julio-Septiembre', '0709' ],
+			           [ 'Octubre-Diciembre', '1012' ]];
+	
+	var stTrimestres = new Ext.data.SimpleStore({
+		fields : [ 'col', 'tipo' ],
+		data : trimestres
+	});
+	
+	//--------------------------------------------------------------------------------------------	
+	
+	//formulario de los trimestre
+	var	fromTrimestre = new Ext.form.FieldSet({
+			title:'Seleccione Trimestre',
+			style: 'position:absolute;left:10px;top:10px',
+			border:true,
+			width: 550,
+			cls :'fondo',
+			height: 58,
+			items:[{
+					layout: "column",
+					defaults: {border: false},
+					style: 'position:absolute;left:150px;top:10px',
+					items: [{
+							layout: "form",
+							border: false,
+							labelWidth: 50,
+							items: [{
+									xtype: 'combo',
+									fieldLabel: 'Trimestre',
+									labelSeparator :'',
+									id: 'trimestre',
+									store : stTrimestres,
+									editable : false,
+									displayField : 'col',
+									valueField : 'tipo',
+									triggerAction : 'all',
+									mode : 'local',
+									emptyText:'Enero-Marzo',
+									listWidth:150,
+									width:150,
+								}]
+							}]
+					}]
+	})
+
+	//--------------------------------------------------------------------------------------------
+	
+	//formulario del tipo de la impresion (pdf-excel)
+	var	fromTipoImpresion = new Ext.form.FieldSet({
+			title:'Tipo de Impresion',
+			style: 'position:absolute;left:10px;top:80px',
+			border:true,
+			width: 550,
+			cls :'fondo',
+			height: 58,
+			items:[{
+					layout: "column",
+					defaults: {border: false},
+					style: 'position:absolute;left:150px;top:10px',
+					items: [{
+							layout: "form",
+							border: false,
+							labelWidth: 50,
+							items: [{
+									xtype: 'combo',
+									fieldLabel: '',
+									labelSeparator :'',
+									id: 'tipoimp',
+									store : stOpcimp,
+									editable : false,
+									displayField : 'col',
+									valueField : 'tipo',
+									typeAhead : true,
+									triggerAction : 'all',
+									mode : 'local',
+									emptyText:'PDF',
+									listWidth:150,
+									width:150,
+								}]
+							}]
+				}]
+	})
+	
+	//--------------------------------------------------------------------------------------------
+	
+	//Creacion del formulario principal
+	var Xpos = ((screen.width/2)-(340)); //375
+	var Ypos = ((screen.height/2)-(650/2));
+	fromReporteEjeTriIngFueFin = new Ext.FormPanel({
+		applyTo: 'formulario',
+		width:600, 
+		height: 200,
+		title: "<H1 align='center'>Ejecución Trimestral de Ingresos y <br> Fuentes Financieras</H1>",
+		frame:true,
+		autoScroll:true,
+		style:'position:absolute;top:'+Ypos+'px;left:'+Xpos+'px', 
+		items: [fromTrimestre,
+		        fromTipoImpresion
+		        ]
+		});	     
+		fromReporteEjeTriIngFueFin.doLayout();
+	});	
+
+	//-------------------------------------------------------------------------------------------------------------------------	
+
+	//funcion que imprime los reportes
+	function irImprimir()
+	{
+		var opcionimp = 'P';
+		var pagina = '';
+		var valido = true;
+		if(Ext.getCmp('tipoimp').getValue()!=''){
+			opcionimp=Ext.getCmp('tipoimp').getValue();
+		}
+		if(valido){
+			var mes = '0103';
+			if(Ext.getCmp('trimestre').getValue()!=''){
+				mes = Ext.getCmp('trimestre').getValue();
+			}
+			var datos = "?cmbmes="+mes;
+			if(opcionimp=='P'){
+				pagina="reportes/sigesp_spi_rpp_ejecucion_trimestral_inst_08_2009.php"+datos;
+			}
+			else if(opcionimp=='E'){
+				pagina = "reportes/sigesp_spi_rpp_ejecucion_trimestral_inst_08_2009_excel.php"+datos;
+			}
+			window.open(pagina,"catalogo","menubar=no,toolbar=no,scrollbars=yes,width=800,height=600,resizable=yes,location=no");
+		}
+	}

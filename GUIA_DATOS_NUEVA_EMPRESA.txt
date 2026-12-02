@@ -1,0 +1,193 @@
+===============================================================================
+GUIA COMPLETA: QUE PEDIRLE A LA NUEVA EMPRESA Y COMO CONFIGURARLA EN SIGESP
+===============================================================================
+
+Esta guia tiene 2 partes:
+  PARTE 1: Lista exacta de informacion (cuestionario) que debes pedirle a la
+           nueva empresa/institucion antes de empezar a cargar datos.
+  PARTE 2: Tutorial paso a paso (en el orden estricto de SIGESP) para cargar
+           toda esa informacion sin errores.
+
+===============================================================================
+PARTE 1: CHECKLIST DE LO QUE DEBES PEDIRLE A LA NUEVA EMPRESA
+===============================================================================
+
+1. DATOS GENERALES DE LA INSTITUCION / EMPRESA
+   [ ] Razon Social / Nombre completo oficial (Ej: Instituto Municipal X...)
+   [ ] Siglas o nombre corto (Ej: IMX)
+   [ ] RIF (Ej: G-20000000-0 o J-12345678-9)
+   [ ] Direccion fiscal completa (Estado, Municipio, Parroquia, Zona Postal)
+   [ ] Telefonos, correo institucional y pagina web (si tiene)
+   [ ] Logo oficial en formato JPG (tamano recomendado aprox. 300x200 px)
+   [ ] Periodo / Ano fiscal de inicio (Ej: 01/01/2026)
+   [ ] Nombre y cargo de los firmantes (Presidente/Director, Administrador,
+       Contador, Jefe de Presupuesto) para los reportes y ordenes.
+
+2. ESTRUCTURA PRESUPUESTARIA (MUY IMPORTANTE)
+   [ ] Modalidad presupuestaria que usan:
+       - Opcion A (por defecto en esta BD): Por Programas (5 niveles):
+         Sector -> Programa -> Subprograma -> Proyecto -> Actividad
+       - Opcion B: Por Proyectos y Acciones Centralizadas (3 niveles):
+         Proyecto/Accion Centralizada -> Accion Especifica -> Otros
+   [ ] Nombres que ellos le dan a cada nivel (si usan nombres personalizados
+       o dejan Sector, Programa, Subprograma, Proyecto, Actividad).
+   [ ] Longitud de codigo de cada nivel (actualmente 2 digitos por nivel:
+       01, 02, 03...; preguntar si necesitan 2, 3 o 4 digitos en algun nivel).
+   [ ] Arbol completo de su Estructura Presupuestaria del ano:
+       Ejemplo:
+         Sector 01: Direccion Superior
+           Programa 01: Administracion Central
+             Subprograma 00: No Aplica
+               Proyecto 01: Gestion Administrativa
+                 Actividad 01: Direccion y Coordinacion
+                 Actividad 02: Servicios Generales
+                 (Pueden tener 2, 3 o las actividades que quieran por proyecto)
+   [ ] Lista de Unidades Administrativas / Ejecutoras (ej: Presidencia,
+       Administracion, Compras, RRHH, Operaciones) y a que estructura
+       presupuestaria apunta cada unidad.
+   [ ] Fuentes de Financiamiento que manejan (ya vienen cargadas:
+       01 Ingresos Ordinarios y 02 Ingresos Extraordinarios; preguntar si
+       necesitan alguna adicional como Situado, FCI, Recursos Propios, etc.).
+
+3. PRESUPUESTO DE EGRESOS E INGRESOS (APERTURA)
+   [ ] Listado de Partidas Presupuestarias de Egreso (401, 402, 403, 404, 407)
+       que van a utilizar en cada estructura (Actividad).
+       (El catalogo oficial ONAPRE con 1.770 partidas ya esta cargado en la BD).
+   [ ] Monto asignado (presupuesto ley / aprobado) por partida y distribucion
+       mensual o trimestral (si van a hacer apertura presupuestaria).
+   [ ] Partidas de Ingreso (301, 302, 305...) y montos previstos (si llevan
+       Presupuesto de Ingresos).
+
+4. BANCOS Y CUENTAS BANCARIAS
+   [ ] Lista de Bancos donde la empresa tiene cuenta (Ej: Banco de Venezuela,
+       Banesco, Bicentenario, Tesoro, Mercantil...).
+   [ ] Por cada cuenta bancaria:
+       - Numero de cuenta completo (20 digitos)
+       - Tipo de cuenta (Corriente / Ahorro)
+       - Moneda (Bolivar / Dolar)
+       - Fecha de apertura y saldo inicial (si van a arrancar con saldo)
+       - Si desean llevar una cuenta contable separada por cada cuenta bancaria.
+
+5. IMPUESTOS, RETENCIONES Y PREFIJOS
+   [ ] Confirmar si son Agentes de Retencion de IVA (75% / 100%) e ISLR.
+       (Ya vienen precargados IVA 16%, IVA 8%, Ret. IVA 75%/100%, ISLR, 1x1000,
+       IAE; solo confirmar porcentajes o si requieren alguno adicional).
+   [ ] Prefijos de documentos que desean usar (ya vienen configurados en 1:
+       OC2026 Orden Compra, OS2026 Orden Servicio, PR2026 SEP, OP2026 Orden Pago).
+
+6. USUARIOS Y PERMISOS
+   [ ] Lista de personas que usaran el sistema:
+       - Cedula, Nombre y Apellido
+       - Nombre de usuario deseado (Ej: JPEREZ)
+       - Cargo / Modulo que manejara (Presupuesto, Contabilidad, Compras,
+         Bancos, CXP, Nomina, Bienes, Administrador) para asignarlo a uno
+         de los 23 grupos ya creados.
+
+7. MODULOS ADICIONALES (SOLO SI LOS VAN A USAR DESDE EL INICIO)
+   [ ] Proveedores / Beneficiarios: listado con RIF/Cedula, nombre, direccion,
+       cuenta contable, telefono y si es contribuyente especial.
+   [ ] Bienes Nacionales: listado de activos con descripcion, serial, fecha de
+       compra, valor y ubicacion (el catalogo generico SUDEBAN ya esta cargado).
+   [ ] Nomina: tipos de nomina (Empleados, Obreros, Contratados, Alto Nivel),
+       frecuencia (Semanal/Quincenal/Mensual), cargos, sueldos y conceptos.
+
+===============================================================================
+PARTE 2: TUTORIAL PASO A PASO — COMO CARGAR TODO EN SIGESP
+===============================================================================
+
+Inicia sesion en: http://<IP_SERVIDOR>:8080/sigesp/inicio.html
+Usuario: ADMINISTRADOR  |  Clave: Nuevo2026**
+
+Sigue ESTRICTAMENTE este orden para que todo enlace sin errores:
+
+-------------------------------------------------------------------------------
+PASO 1: EDITAR "NUEVA EMPRESA C.A." Y DEFINIR NOMBRES DE ESTRUCTURA
+-------------------------------------------------------------------------------
+1. Entra al modulo: Configuracion (CFG).
+2. Menu: Definiciones -> Empresa.
+3. Haz clic en el boton BUSCAR (lupa en la barra superior) y selecciona "0001".
+4. En la pestana principal cambia:
+   - Nombre, Titulo, Siglas, RIF, Direccion, Telefono, Correo, Periodo.
+5. En la pestana de Presupuesto de Gasto:
+   - Verifica "Modalidad de Estructura" (2 = 5 niveles: Sector, Programa,
+     Subprograma, Proyecto, Actividad; o 1 = 3 niveles por Proyectos).
+   - Puedes editar libremente los nombres de cada nivel (Nivel 1 al 5) y la
+     longitud de digitos de cada nivel (ej. 2 digitos).
+6. Haz clic en GUARDAR (icono disquete en la barra superior).
+7. Para cambiar el logo en los reportes PDF:
+   - Reemplaza el archivo: sigesp-docker-deploy/sigesp/shared/imagebank/logo.jpg
+     con el logo JPG de la nueva empresa (manteniendo el nombre logo.jpg).
+
+-------------------------------------------------------------------------------
+PASO 2: CREAR LA ESTRUCTURA PRESUPUESTARIA (CON OPCION LIBRE)
+-------------------------------------------------------------------------------
+1. En Configuracion (CFG) -> Menu: Presupuesto de Gasto -> Estructura Presupuestaria.
+2. Crea primero el Nivel 1 (Sector): ej. codigo 01, denominacion "Sector 01...".
+   Guarda.
+3. Selecciona ese Sector y entra al Nivel 2 (Programa): crea 01, 02... Guarda.
+4. Continua con Nivel 3 (Subprograma), Nivel 4 (Proyecto) y Nivel 5 (Actividad).
+   - Para poner 2 o mas actividades dentro de un mismo Proyecto: simplemente
+     selecciona el mismo Sector/Programa/Subprograma/Proyecto y agrega
+     Actividad 01, luego Nuevo -> Actividad 02, etc. El sistema es 100% libre.
+
+-------------------------------------------------------------------------------
+PASO 3: CREAR UNIDADES ADMINISTRATIVAS (EJECUTORAS)
+-------------------------------------------------------------------------------
+1. En Configuracion (CFG) -> Presupuesto de Gasto -> Unidades Administrativas.
+2. Crea cada gerencia/departamento (ej. 0001 Administracion, 0002 Compras...)
+   y asociale las estructuras presupuestarias que puede ejecutar.
+
+-------------------------------------------------------------------------------
+PASO 4: CARGAR EL PLAN DE CUENTAS PRESUPUESTARIO (EGRESOS)
+-------------------------------------------------------------------------------
+(Este paso solo se puede hacer DESPUES del Paso 2 porque cada cuenta de egreso
+va amarrada a una Estructura Presupuestaria).
+1. En Configuracion (CFG) -> Presupuesto de Gasto -> Plan de Cuentas Presupuestario.
+2. Selecciona una Estructura Presupuestaria (Sector -> ... -> Actividad).
+3. Haz clic en el boton de buscar/agregar partidas del Catalogo ONAPRE
+   (ya estan las 1.770 partidas de recursos y egresos precargadas).
+4. Selecciona las partidas (401, 402, 403, 404...) y asociales su cuenta
+   contable patrimonial (ya vienen las 864 cuentas originales limpias en SCG).
+5. Guarda. Repite para cada estructura/actividad.
+
+-------------------------------------------------------------------------------
+PASO 5: CREAR CUENTAS CONTABLES DE BANCOS Y REGISTRAR BANCOS
+-------------------------------------------------------------------------------
+1. En Configuracion (CFG) -> Contabilidad -> Plan de Cuentas Institucional:
+   - Busca los abuelos ya creados:
+       111010201000000  BANCOS PUBLICOS
+       111010202000000  BANCOS PRIVADOS
+   - Crea las cuentas contables de nivel 7 y 8 para cada banco y cuenta real
+     de la nueva empresa (ej. 111010201010000 Banco de Venezuela ->
+     111010201010001 Banco de Venezuela Cta. 0102-...).
+2. En Configuracion (CFG) -> Bancos -> Bancos:
+   - Crea cada banco (001 Banco de Venezuela, 002 Banesco, etc.).
+3. En Configuracion (CFG) -> Bancos -> Cuentas Bancarias:
+   - Registra el numero de cuenta de 20 digitos, tipo (Corriente/Ahorro),
+     moneda y enlaza la cuenta contable creada en el punto 1.
+
+-------------------------------------------------------------------------------
+PASO 6: CREAR USUARIOS Y ASIGNARLOS A LOS GRUPOS CONSERVADOS
+-------------------------------------------------------------------------------
+1. Entra al modulo: Seguridad (SSS).
+2. Menu: Definiciones -> Usuarios:
+   - Crea cada usuario con su cedula, nombre, apellido y clave inicial.
+3. Menu: Procesos -> Asignar Usuarios a Grupos (o Derechos de Usuarios):
+   - Asigna a cada usuario uno de los 23 grupos que ya quedaron guardados
+     en el sistema.
+4. En Configuracion (CFG) -> Prefijos:
+   - Si los nuevos usuarios van a emitir Ordenes de Compra/Servicio, SEP u
+     Ordenes de Pago, asignales los prefijos (OC2026, OS2026, PR2026, OP2026).
+
+-------------------------------------------------------------------------------
+PASO 7: APERTURA PRESUPUESTARIA Y CONTABLE (CUANDO TENGAN MONTOS)
+-------------------------------------------------------------------------------
+1. Presupuesto de Gastos (SPG) -> Procesos -> Apertura de Cuentas:
+   - Selecciona la estructura y carga los montos asignados a cada partida.
+2. Presupuesto de Ingresos (SPI) -> Procesos -> Apertura de Cuentas:
+   - Carga los montos previstos en las partidas de ingreso.
+3. Contabilidad (SCG) -> Procesos -> Comprobante Contable:
+   - Registra el asiento de apertura / saldos iniciales (si aplica).
+
+¡Listo! Con estos 7 pasos la nueva empresa queda 100% operativa desde 0.
+===============================================================================

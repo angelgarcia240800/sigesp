@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tablas>
+ <tabla>
+      <nombre>scg_cuentas</nombre>
+      <criterio></criterio>
+      <tipo>INSERT</tipo>
+	  <id>3</id>
+  </tabla>
+ <tabla>
+      <nombre>scg_confvariacion</nombre>
+      <criterio></criterio>
+      <tipo>INSERT</tipo>
+	  <id>2</id>
+  </tabla>
+  <tabla>
+      <nombre>scg_cuentas_consolida</nombre>
+      <criterio></criterio>
+      <tipo>INSERT</tipo>
+	  <id>1</id>
+  </tabla>
+  <tabla>
+      <nombre>scg_casa_presu</nombre>
+      <criterio>WHERE sc_cuenta IN (SELECT sc_cuenta FROM scg_cuentas)</criterio>
+      <tipo>INSERT</tipo>
+	  <id>0</id>
+  </tabla>
+</tablas>

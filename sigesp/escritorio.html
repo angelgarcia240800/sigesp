@@ -1,0 +1,61 @@
+<html>
+<head>
+    <title>Módulos SIGESP C.A.</title>
+    <link rel="stylesheet" type="text/css" href="base/librerias/js/ext/resources/css/ext-all.css"/>
+    <link rel="stylesheet" type="text/css" href="base/librerias/js/ext/resources/css/xtheme-gray.css"/>
+	<link rel="stylesheet" type="text/css" href="base/css/sigesp_css_escritorio.css" />
+    <script type="text/javascript" src="base/librerias/js/ext/adapter/ext/ext-base.js"></script>
+    <script type="text/javascript" src="base/librerias/js/ext/ext-all.js"></script>
+    <script type="text/javascript" src="base/librerias/js/general/json2.js"></script>
+	<script type="text/javascript" src="vista/sss/js/sigesp_vis_sss_escritorio.js"></script>
+	
+</head>
+<script language="javascript">
+	Xpos=((screen.width-50)-10);
+	document.write("<div id='logo' style=' position: relative; top:0px;'>");
+	document.write("  <div align='center'><a href='http://www.sigesp.com.ve' target='_blank' style='margin:0px; float:center;'><img src='base/imagenes/sigesp_img_encabezado.jpg' width='"+Xpos+"' height='45'  align='baseline'/></a></div>");
+	document.write("</div>");
+	Ypos=((screen.height-50)-173);
+</script>
+
+<body>
+<div id="opcionessistema">
+
+<script language="javascript">
+		
+	function cerrar()
+	{
+		irBasedatos();
+		window.close();
+	}
+
+	function cambiar()
+	{
+		window.close();
+		cambiarBd();
+	}
+	ancho=screen.width-50;
+	Xpos=(ancho-1000);
+	document.write("<div id='ayuda' style=' position: absolute;left:"+Xpos+"px; top:5px;'>");
+	document.write(" <a href='#'><img src='base/imagenes/sigesp_img_manual.png' title='Manual del Sistema'</a>");
+	document.write("</div>");
+	Xpos2=Xpos+50;
+	document.write("<div id='cambiarbd' style=' position: absolute;left:"+Xpos2+"px; top:5px;'>");
+	document.write(" <a href='#'><img src='base/imagenes/sigesp_img_cambiarempresa.png' title='Cambiar de Empresa' onClick='cambiar()' </a>");
+	document.write("</div>");
+	Xpos3=Xpos2+50;
+	document.write("<div id='cerrar' style=' position: absolute;left:"+Xpos3+"px; top:5px;'>");
+	document.write(" <a href='#'><img src='base/imagenes/sigesp_img_salir.png' title='Salir del Sistema' onClick='cerrar()' </a>");
+	document.write("</div>");
+</script>
+
+</div>
+  <div id="x-shortcuts"></div>
+  <div id="x-shortcuts5"></div>
+  <div id="x-shortcuts2"></div>
+  <div id="x-shortcuts3"></div>
+  <div id="x-shortcuts4"></div>
+  
+</body>
+</html>
+

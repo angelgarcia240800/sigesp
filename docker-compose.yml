@@ -1,0 +1,69 @@
+services:
+  sigesp-db:
+    build:
+      context: ./postgres
+      dockerfile: Dockerfile
+    container_name: sigesp-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-db_sigesp_2026}
+      POSTGRES_USER: ${POSTGRES_USER:-sigesp_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-SigespDB2026*}
+      POSTGRES_INITDB_ARGS: "--encoding=LATIN9 --locale=C --auth-host=md5 --auth-local=trust"
+      TZ: America/Caracas
+    command:
+      - "postgres"
+      - "-c"
+      - "password_encryption=md5"
+      - "-c"
+      - "standard_conforming_strings=on"
+      - "-c"
+      - "client_encoding=LATIN9"
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - sigesp_pgdata:/var/lib/postgresql/data
+      - ./postgres/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sigesp_admin} -d ${POSTGRES_DB:-db_sigesp_2026}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  sigesp-php:
+    image: devilbox/php-fpm:5.2-prod
+    container_name: sigesp-php
+    restart: unless-stopped
+    environment:
+      TIMEZONE: America/Caracas
+      TZ: America/Caracas
+    volumes:
+      - ./sigesp:/var/www/html/sigesp
+      - ./php52/sigesp.ini:/etc/php-custom.d/sigesp.ini:ro
+    depends_on:
+      sigesp-db:
+        condition: service_healthy
+
+  sigesp-web:
+    image: httpd:2.4-alpine
+    container_name: sigesp-web
+    restart: unless-stopped
+    ports:
+      - "${SIGESP_HTTP_PORT:-8080}:80"
+    volumes:
+      - ./sigesp:/var/www/html/sigesp:ro
+      - ./apache/sigesp.conf:/usr/local/apache2/conf/extra/sigesp.conf:ro
+    command: >
+      sh -c "
+        sed -i 's|#LoadModule proxy_module|LoadModule proxy_module|' /usr/local/apache2/conf/httpd.conf &&
+        sed -i 's|#LoadModule proxy_fcgi_module|LoadModule proxy_fcgi_module|' /usr/local/apache2/conf/httpd.conf &&
+        sed -i 's|#LoadModule rewrite_module|LoadModule rewrite_module|' /usr/local/apache2/conf/httpd.conf &&
+        grep -q 'Include conf/extra/sigesp.conf' /usr/local/apache2/conf/httpd.conf || echo 'Include conf/extra/sigesp.conf' >> /usr/local/apache2/conf/httpd.conf &&
+        httpd-foreground
+      "
+    depends_on:
+      - sigesp-php
+
+volumes:
+  sigesp_pgdata:
+    driver: local

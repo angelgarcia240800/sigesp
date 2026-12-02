@@ -1,0 +1,14 @@
+*******************************************************************************************************
+                                 TRASPASO DE SOLICITUDES DE PAGO
+*******************************************************************************************************
+Solicitud de Pago Origen SOLPAG000002689 - Solicitud de Pago Destino 2024AG000002689
+El proceso se ejecut� satisfactoriamente.
+*******************************************************************************************************
+*******************************************************************************************************
+                                 TRASPASO DE SOLICITUDES DE PAGO
+*******************************************************************************************************
+Solicitud de Pago Origen SOLPAG000002699 - Solicitud de Pago Destino 2024AG000002699
+* Ocurrio un error en la Transferencia. 
+* Error   INSERT INTO cxp_solicitudes (codemp, numsol,cod_pro,ced_bene,codfuefin,tipproben, 						fecemisol, fecpagsol,consol, estprosol, monsol,obssol, procede, numcmp, 						feccmp, estaprosol, fecaprosol, usuaprosol, numpolcon, numordpagmin,                           codtipfon, repcajchi) 																 VALUES ('0001','2024AG000002699','0000000055', 								 		'----------','79',							'P','2025-01-01','1900-01-01', 					' PAGO A LA FACTURA No.2024-000002166261,  POR  SERVICIO DE AGUA A LAS INSTALACIONES DE LA EMPRESA MUNICIPAL DE INFRAESTRUCTURA Y CONSERVACION  DEL AMBIENTE S.A. (EMICA, S.A); UBICADA EN LA URBANIZACION NUEVA SEGOVIA, CARRERA 1 ENTRE CALLES 6 Y 7. CORRRESPONDIENTE Al  PERIODO 31/10/2024-29/11/2024.','E',2683.97,'',		'CXPSOP','','1900-01-01', 				0,'1900-01-01','','0','',		'    ','0') 								  ERROR:  inserción o actualización en la tabla «cxp_solicitudes» viola la llave foránea «fk_cxp_solicitudes__sigesp_fuentefinanciamiento»
+DETAIL:  La llave (codemp, codfuefin)=(0001, 79) no está presente en la tabla «sigesp_fuentefinanciamiento».
+*******************************************************************************************************

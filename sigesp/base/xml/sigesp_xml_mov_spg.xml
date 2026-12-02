@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tablas>
+  <tabla>
+      <nombre>spg_variacion</nombre>
+      <criterio></criterio>
+      <tipo>INSERT</tipo>
+	  <id>5</id>
+  </tabla>
+  <tabla>
+      <nombre>spg_dt_cmp</nombre>
+      <criterio></criterio>
+      <tipo>INSERT</tipo>
+	  <id>4</id>
+  </tabla>
+  <tabla>
+      <nombre>spg_dt_cmp_int</nombre>
+      <criterio></criterio>
+      <tipo>INSERT</tipo>
+	  <id>3</id>
+  </tabla>
+  <tabla>
+      <nombre>spg_dtmp_cmp</nombre>
+      <criterio></criterio>
+      <tipo>INSERT</tipo>
+	  <id>2</id>
+  </tabla>
+  <tabla>
+      <nombre>spg_dtmp_mensual</nombre>
+      <criterio></criterio>
+      <tipo>INSERT</tipo>
+	  <id>1</id>
+  </tabla>
+  <tabla>
+      <nombre>spg_saldos</nombre>
+      <criterio></criterio>
+      <tipo>INSERT</tipo>
+	  <id>0</id>
+  </tabla>
+</tablas>

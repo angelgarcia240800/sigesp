@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tablas>
+  <tabla>
+      <nombre>sep_solicitud</nombre>
+      <criterio>WHERE numsol DISTINTO -:::::::::::::::- </criterio>
+      <tipo>INSERT</tipo>
+	  <id>8</id>
+  </tabla>
+  <tabla>
+      <nombre>sep_solicitudcargos</nombre>
+      <criterio></criterio>
+      <tipo>INSERT</tipo>
+	  <id>7</id>
+  </tabla>    
+  <tabla>
+      <nombre>sep_cuentagasto</nombre>
+      <criterio></criterio>
+      <tipo>INSERT</tipo>
+	  <id>6</id>
+  </tabla> 
+  <tabla>
+      <nombre>sep_dt_articulos</nombre>
+      <criterio></criterio>
+      <tipo>INSERT</tipo>
+	  <id>5</id>
+  </tabla>
+  <tabla>
+      <nombre>sep_dt_concepto</nombre>
+      <criterio></criterio>
+      <tipo>INSERT</tipo>
+	  <id>4</id>
+  </tabla> 
+  <tabla>
+      <nombre>sep_dt_servicio</nombre>
+      <criterio></criterio>
+      <tipo>INSERT</tipo>
+	  <id>3</id>
+  </tabla>
+  <tabla>
+      <nombre>sep_dta_cargos</nombre>
+      <criterio></criterio>
+      <tipo>INSERT</tipo>
+	  <id>2</id>
+  </tabla>
+  <tabla>
+      <nombre>sep_dtc_cargos</nombre>
+      <criterio></criterio>
+      <tipo>INSERT</tipo>
+	  <id>1</id>
+  </tabla>
+  <tabla>
+      <nombre>sep_dts_cargos</nombre>
+      <criterio></criterio>
+      <tipo>INSERT</tipo>
+	  <id>0</id>
+  </tabla>  
+</tablas>

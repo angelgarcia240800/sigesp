@@ -1,0 +1,12 @@
+-Reprocesando SPI...
+PHP Fatal error:  Uncaught Error: Call to a member function begin_transaction() on null in /var/www/html/sigesp/ins/class_folder/sigesp_ins_c_reprocesar_spi.php:45
+Stack trace:
+#0 /var/www/html/sigesp/ins/do_reproc.php(25): sigesp_ins_c_reprocesar_spi->uf_reprocesar_saldos()
+#1 {main}
+  thrown in /var/www/html/sigesp/ins/class_folder/sigesp_ins_c_reprocesar_spi.php on line 45
+
+Fatal error: Uncaught Error: Call to a member function begin_transaction() on null in /var/www/html/sigesp/ins/class_folder/sigesp_ins_c_reprocesar_spi.php:45
+Stack trace:
+#0 /var/www/html/sigesp/ins/do_reproc.php(25): sigesp_ins_c_reprocesar_spi->uf_reprocesar_saldos()
+#1 {main}
+  thrown in /var/www/html/sigesp/ins/class_folder/sigesp_ins_c_reprocesar_spi.php on line 45

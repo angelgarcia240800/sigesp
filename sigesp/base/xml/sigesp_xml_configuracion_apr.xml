@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<conexiones>
+<conexion>
+	<servidor>sigesp-db</servidor>
+	<puerto>5432</puerto>
+	<basedatos>db_sigesp_2026</basedatos>
+	<nombre>NUEVA EMPRESA 2026</nombre>
+	<login>sigesp_admin</login>
+	<password>SigespDB2026*</password>
+	<gestor>POSTGRES</gestor>
+	<logo>logo.jpg</logo>
+	<ancho>80</ancho>
+	<alto>60</alto>
+	<directorio>sigesp</directorio>
+	<tomcatservidor></tomcatservidor>
+	<tomcatpuerto></tomcatpuerto>
+</conexion>
+</conexiones>

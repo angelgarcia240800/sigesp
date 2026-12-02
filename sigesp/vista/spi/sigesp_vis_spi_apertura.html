@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<title>Apertura de Presupuesto de Ingreso</title>
+	<script language="javascript">
+		var sistema='SPI';
+		var vista='sigesp_vis_spi_apertura.html';
+		var tbnuevo = false;
+		var tbactualizar = false;
+		var tbadministrativo = false;
+
+		/* Stubs globales requeridos por sigesp_vis_sss_barraherramientas.js.
+		   Deben definirse ANTES de que sigesp_lib_comunes.js inyecte
+		   barraherramientas.js via document.write, para garantizar que existan
+		   en el scope global cuando el AJAX devuelva los permisos. */
+		function irNuevo()    { if(typeof irCancelar==='function') irCancelar(); }
+		function irBuscar()   { if(typeof cargarCuentas==='function') cargarCuentas(); }
+		function irGuardar()  { /* sera redefinida por apertura.js */ }
+		function irEliminar() { if(window.Ext) Ext.MessageBox.alert('Informacion','Eliminacion no disponible en esta pantalla.'); }
+		function irProcesar() { if(typeof irGuardar==='function') irGuardar(); }
+		function irImprimir() { if(window.Ext) Ext.MessageBox.alert('Informacion','Use el reporte Listado de Apertura en el menu Reportes.'); }
+		function irAnular()   { if(window.Ext) Ext.MessageBox.alert('Informacion','Anulacion no disponible en esta pantalla.'); }
+		function irCancelar() { /* sera redefinida por apertura.js */ }
+		function irDescargar(){ if(window.Ext) Ext.MessageBox.alert('Informacion','No hay archivos para descargar en esta pantalla.'); }
+	</script>
+	<script type="text/javascript" src="../../base/librerias/js/general/sigesp_lib_comunes.js"></script>
+	<script type="text/javascript" src="../../base/librerias/js/componentes/sigesp_com_fsestructurafuentecuenta.js"></script>
+	<script type="text/javascript" src="catalogo/sigesp_vis_spi_cat_distribucion_mensual.js"></script>
+	<script type="text/javascript" src="catalogo/sigesp_vis_spi_cat_distribucion_trimestral.js"></script>
+<!--	<script type="text/javascript" src="catalogo/sigesp_vis_spg_cat_distribucion_fuente.js"></script>-->
+	<script type="text/javascript" src="../../base/librerias/js/componentes/sigesp_com_fieldsetestpre.js"></script>
+	<script type="text/javascript" src="../../vista/spi/js/sigesp_vis_spi_apertura.js"></script>
+</head>
+<body class="modfondo">
+<div id="barra_herramientas"></div>
+<div id="formulario"></div>
+</body>
+</html>

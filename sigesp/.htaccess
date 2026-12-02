@@ -1,0 +1,4 @@
+<FilesMatch \.php$>
+    # Conectar con el socket de PHP 5.6
+    SetHandler "proxy:unix:/var/run/php/php5.6-fpm.sock|fcgi://localhost"
+</FilesMatch>

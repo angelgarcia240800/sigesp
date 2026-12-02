@@ -1,0 +1,38 @@
+===============================================================================
+CREDENCIALES DE ACCESO - SIGESP LEGACY (DOCKER NUEVA EMPRESA 2026)
+===============================================================================
+
+1. ACCESO WEB AL SISTEMA SIGESP
+-------------------------------
+URL Local:      http://localhost:8080/sigesp/inicio.html
+URL en Red:     http://<IP_DEL_SERVIDOR>:8080/sigesp/inicio.html
+Base de Datos:  db_sigesp_2026 (aparece automaticamente en el combo)
+
+Usuario unico:  ADMINISTRADOR
+Clave:          Nuevo2026**
+
+Nota:
+- Es el UNICO usuario activo en la base de datos.
+- Conserva TODOS los permisos administrativos sobre los 25 modulos y ventanas.
+- Todos los grupos de seguridad (23 grupos y sus 986 permisos predefinidos)
+  fueron conservados para que luego puedas crear nuevos usuarios y asignarlos
+  a los grupos desde: Seguridad -> Usuarios / Grupos.
+
+2. ACCESO A LA BASE DE DATOS POSTGRESQL (LATIN9)
+------------------------------------------------
+Host (interno Docker):  sigesp-db
+Host (desde servidor):  localhost
+Puerto:                 5432
+Base de datos:          db_sigesp_2026
+Codificacion:           LATIN9 (ISO-8859-15)
+Usuario PostgreSQL:     sigesp_admin
+Clave PostgreSQL:       SigespDB2026*
+
+(Estas credenciales se pueden cambiar en el archivo .env y en los 4 archivos
+ de conexion de SIGESP si cambias el nombre de la BD o clave:
+   1. sigesp/base/xml/sigesp_xml_configuracion.xml      (PRINCIPAL - combo login)
+   2. sigesp/base/xml/sigesp_xml_configuracion_apr.xml  (modulo Apertura)
+   3. sigesp/sigesp_config.php                          (modulos clasicos)
+   4. sigesp/base/conf/conf_conexion.ini                (conexion alterna)
+ Todos ya vienen preconfigurados apuntando a sigesp-db / db_sigesp_2026.)
+===============================================================================

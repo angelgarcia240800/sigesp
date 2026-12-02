@@ -1,0 +1,104 @@
+===============================================================================
+INSTRUCCIONES DE INSTALACION Y DESPLIEGUE EN LINUX (UBUNTU / DEBIAN)
+SIGESP LEGACY (PHP 5.2 + APACHE + POSTGRESQL 15 LATIN9)
+===============================================================================
+
+En Linux NO necesitas instalar PHP 5.2, ni Apache, ni PostgreSQL en el sistema
+operativo. Solo necesitas instalar Docker y Docker Compose (una sola vez),
+descomprimir el ZIP y levantar los contenedores.
+
+-------------------------------------------------------------------------------
+PASO 1: INSTALAR DOCKER, DOCKER COMPOSE Y UNZIP EN EL SERVIDOR LINUX
+-------------------------------------------------------------------------------
+Abre una terminal en el servidor (o conectate por SSH) y ejecuta:
+
+    sudo apt-get update
+    sudo apt-get install -y curl unzip ca-certificates
+
+    # Instalar Docker y Docker Compose oficial:
+    curl -fsSL https://get.docker.com | sudo sh
+
+    # Permitir usar docker sin escribir sudo cada vez:
+    sudo usermod -aG docker $USER
+
+    # Habilitar Docker para que arranque automaticamente al encender el servidor:
+    sudo systemctl enable --now docker
+
+Cierra la sesion SSH/terminal y vuelve a entrar (o ejecuta: newgrp docker).
+Verifica que quedo instalado:
+    docker --version
+    docker compose version
+
+-------------------------------------------------------------------------------
+PASO 2: COPIAR Y DESCOMPRIMIR EL PAQUETE
+-------------------------------------------------------------------------------
+1. Copia "sigesp-docker-deploy.zip" al servidor (por USB, scp o WinSCP),
+   por ejemplo en /opt/
+
+2. Descomprime el archivo:
+    cd /opt
+    sudo unzip sigesp-docker-deploy.zip
+    sudo chown -R $USER:$USER /opt/sigesp-docker-deploy
+    cd /opt/sigesp-docker-deploy
+
+3. Da permisos de escritura a la carpeta de respaldos/temporales de SIGESP:
+    chmod -R 775 sigesp/backup
+
+-------------------------------------------------------------------------------
+PASO 3: LEVANTAR SIGESP (COMANDOS EXACTOS)
+-------------------------------------------------------------------------------
+1. Construir y levantar todos los servicios en segundo plano:
+    docker compose up -d --build
+
+   NOTA: La primera vez tardara unos 2 a 4 minutos mientras descarga las
+   imagenes, crea la base de datos PostgreSQL 15 en LATIN9 e importa
+   automaticamente la plantilla limpia (01_sigesp_limpia_latin9.sql).
+
+2. Verificar que los 3 contenedores esten arriba:
+    docker compose ps
+
+   Debes ver:
+   - sigesp-db   (Up / healthy)
+   - sigesp-php  (Up)
+   - sigesp-web  (Up)
+
+3. Abrir el puerto 8080 en el firewall (si usas UFW en Ubuntu):
+    sudo ufw allow 8080/tcp
+
+4. Obtener la IP del servidor Linux:
+    hostname -I
+
+5. Abrir SIGESP desde cualquier navegador en la red:
+    http://<IP_DEL_SERVIDOR>:8080/sigesp/inicio.html
+
+   Credenciales iniciales (ver CREDENCIALES_ACCESO.txt):
+   - Usuario: ADMINISTRADOR
+   - Clave:   Nuevo2026**
+
+-------------------------------------------------------------------------------
+COMANDOS UTILES DEL DIA A DIA (EN /opt/sigesp-docker-deploy)
+-------------------------------------------------------------------------------
+- Detener el sistema sin perder datos:
+    docker compose stop
+
+- Volver a encender el sistema:
+    docker compose start
+
+- Reiniciar el sistema:
+    docker compose restart
+
+- Ver logs en tiempo real:
+    docker compose logs -f
+
+- Hacer respaldo (backup) de la base de datos en LATIN9:
+    docker exec sigesp-db pg_dump -U sigesp_admin -d db_sigesp_2026 --encoding=LATIN9 -F c -f /tmp/respaldo.backup
+    docker cp sigesp-db:/tmp/respaldo.backup ./respaldo_$(date +%Y%m%d_%H%M).backup
+
+- Restaurar un respaldo:
+    docker cp ./mi_respaldo.backup sigesp-db:/tmp/mi_respaldo.backup
+    docker exec -it sigesp-db pg_restore -U sigesp_admin -d db_sigesp_2026 --clean --if-exists --no-owner /tmp/mi_respaldo.backup
+
+- Reiniciar la base de datos a 0 nuevamente (CUIDADO: borra todos los datos):
+    docker compose down -v
+    docker compose up -d
+===============================================================================

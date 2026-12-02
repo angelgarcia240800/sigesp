@@ -1,0 +1,108 @@
+===============================================================================
+INSTRUCCIONES DE INSTALACION Y DESPLIEGUE EN WINDOWS
+SIGESP LEGACY (PHP 5.2 + APACHE + POSTGRESQL 15 LATIN9)
+===============================================================================
+
+IMPORTANTE SOBRE WINDOWS:
+Windows NO trae Docker instalado por defecto. Si DEBES descargar e instalar
+"Docker Desktop" primero (una sola vez). Despues de instalarlo, ya no tienes
+que instalar PHP, ni Apache, ni PostgreSQL, ni configurar nada manualmente:
+todo corre dentro de Docker con 1 solo comando.
+
+-------------------------------------------------------------------------------
+PASO 1: QUE DESCARGAR E INSTALAR EN EL SERVIDOR WINDOWS
+-------------------------------------------------------------------------------
+1. Habilitar WSL 2 (Subsistema de Linux para Windows - requerido por Docker):
+   - Abre PowerShell como ADMINISTRADOR (clic derecho en Inicio -> Terminal
+     (Administrador) o PowerShell como Administrador).
+   - Ejecuta:
+        wsl --install
+   - Si Windows te pide reiniciar, REINICIA el equipo.
+
+2. Descargar e instalar Docker Desktop for Windows:
+   - Pagina oficial: https://www.docker.com/products/docker-desktop/
+   - Descarga "Docker Desktop for Windows (AMD64)".
+   - Ejecuta el instalador, deja marcada la opcion "Use WSL 2 instead of Hyper-V"
+     y completa la instalacion.
+   - Abre "Docker Desktop" desde el menu Inicio y espera hasta que abajo a la
+     izquierda diga "Engine running" (icono verde).
+   - (No hace falta crear cuenta en Docker: puedes darle a "Skip" / "Continue
+     without signing in").
+
+-------------------------------------------------------------------------------
+PASO 2: COPIAR Y DESCOMPRIMIR EL PAQUETE
+-------------------------------------------------------------------------------
+1. Copia el archivo "sigesp-docker-deploy.zip" al disco del servidor nuevo
+   (por ejemplo en C:\sigesp-docker-deploy.zip).
+2. Haz clic derecho -> "Extraer todo..." en C:\
+   Te quedara la carpeta: C:\sigesp-docker-deploy\
+
+-------------------------------------------------------------------------------
+PASO 3: LEVANTAR SIGESP (COMANDOS EXACTOS)
+-------------------------------------------------------------------------------
+1. Abre PowerShell (o CMD) y entra en la carpeta:
+        cd C:\sigesp-docker-deploy
+
+2. Ejecuta el comando para construir y arrancar todo:
+        docker compose up -d --build
+
+   NOTA: La primera vez tardara unos 2 a 4 minutos mientras descarga las
+   imagenes de PostgreSQL 15, PHP 5.2 y Apache, crea la base de datos en
+   LATIN9 e importa automaticamente la plantilla limpia (01_sigesp_limpia_latin9.sql).
+
+3. Verifica que los 3 contenedores esten activos:
+        docker compose ps
+
+   Debes ver:
+   - sigesp-db   (Up / healthy)
+   - sigesp-php  (Up)
+   - sigesp-web  (Up)
+
+4. Abre tu navegador (Chrome / Edge / Firefox) y entra en:
+        http://localhost:8080/sigesp/inicio.html
+
+   Credenciales iniciales (ver CREDENCIALES_ACCESO.txt):
+   - Usuario: ADMINISTRADOR
+   - Clave:   Nuevo2026**
+
+-------------------------------------------------------------------------------
+PASO 4: PERMITIR ACCESO DESDE OTRAS PC DE LA RED LOCAL (FIREWALL WINDOWS)
+-------------------------------------------------------------------------------
+Si otras computadoras de la oficina van a entrar por red, abre el puerto 8080
+ejecutando en PowerShell como ADMINISTRADOR:
+
+    New-NetFirewallRule -DisplayName "SIGESP Web 8080" -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow
+
+Para saber la IP del servidor Windows ejecuta:
+    ipconfig
+
+Busca "Direccion IPv4" (ejemplo: 192.168.1.50). Las demas PC entraran a:
+    http://192.168.1.50:8080/sigesp/inicio.html
+
+-------------------------------------------------------------------------------
+COMANDOS UTILES DEL DIA A DIA (EN C:\sigesp-docker-deploy)
+-------------------------------------------------------------------------------
+- Detener el sistema sin perder datos:
+    docker compose stop
+
+- Volver a encender el sistema:
+    docker compose start
+
+- Reiniciar el sistema:
+    docker compose restart
+
+- Ver errores/logs en vivo:
+    docker compose logs -f
+
+- Hacer respaldo (backup) de la base de datos en LATIN9:
+    docker exec sigesp-db pg_dump -U sigesp_admin -d db_sigesp_2026 --encoding=LATIN9 -F c -f /tmp/respaldo.backup
+    docker cp sigesp-db:/tmp/respaldo.backup .\respaldo_sigesp.backup
+
+- Restaurar un respaldo:
+    docker cp .\respaldo_sigesp.backup sigesp-db:/tmp/respaldo.backup
+    docker exec -it sigesp-db pg_restore -U sigesp_admin -d db_sigesp_2026 --clean --if-exists --no-owner /tmp/respaldo.backup
+
+- Reiniciar la base de datos a 0 nuevamente (CUIDADO: borra todos los datos):
+    docker compose down -v
+    docker compose up -d
+===============================================================================
